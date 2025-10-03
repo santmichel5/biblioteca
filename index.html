@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Virtual</title>
+  <link rel="stylesheet" href="algo.css">
+</head>
+<body>
+  <!-- Login -->
+  <div id="login" class="seccion">
+    <h2>🔑 Iniciar Sesión</h2>
+    <input type="text" id="loginUser" placeholder="Usuario">
+    <input type="password" id="loginPass" placeholder="Contraseña">
+    <button onclick="login()">Ingresar</button>
+    <p>¿No tienes cuenta? <a href="#" onclick="mostrarSeccion('registro')">Regístrate aquí</a></p>
+  </div>
+
+  <!-- Registro -->
+  <div id="registro" class="seccion" style="display:none;">
+    <h2>📝 Registro</h2>
+    <input type="text" id="newUser" placeholder="Nuevo Usuario">
+    <input type="password" id="newPass" placeholder="Nueva Contraseña">
+    <button onclick="registrar()">Registrar</button>
+    <p>¿Ya tienes cuenta? <a href="#" onclick="mostrarSeccion('login')">Inicia sesión</a></p>
+  </div>
+
+  <!-- Contenido principal -->
+  <div id="app" style="display:none;">
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+      <div class="logo">📖 Biblioteca Virtual</div>
+      <ul class="nav-links">
+        <li><a href="#" onclick="mostrarSeccion('catalogo')">Catálogo</a></li>
+        <li><a href="#" onclick="mostrarSeccion('buscar')">Buscar</a></li>
+        <li id="admin-agregar" style="display:none;"><a href="#" onclick="mostrarSeccion('agregar')">Agregar Libros</a></li>
+        <li id="admin-prestamos" style="display:none;"><a href="#" onclick="mostrarSeccion('prestamos')">Solicitudes</a></li>
+        <li><a href="#" onclick="cerrarSesion()">Cerrar Sesión</a></li>
+      </ul>
+    </nav>
+
+    <!-- Catálogo -->
+    <div id="catalogo" class="seccion">
+      <h2>📚 Catálogo de Libros</h2>
+      <table id="tablaLibros">
+        <thead>
+          <tr>
+            <th>Título</th><th>Autor</th><th>Editorial</th><th>Año</th><th>Temática</th><th>Cantidad</th><th>Estado</th><th>Acción</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Agregar Libros (solo admin) -->
+    <div id="agregar" class="seccion" style="display:none;">
+      <h2>➕ Agregar Libro</h2>
+      <input type="text" id="titulo" placeholder="Título">
+      <input type="text" id="autor" placeholder="Autor">
+      <input type="text" id="editorial" placeholder="Editorial">
+      <input type="number" id="anio" placeholder="Año de publicación">
+      <input type="text" id="tematica" placeholder="Temática (Terror, Amor, Historia)">
+      <input type="number" id="cantidad" placeholder="Cantidad">
+      <button onclick="agregarLibro()">Agregar</button>
+    </div>
+
+    <!-- Buscar libros -->
+    <div id="buscar" class="seccion" style="display:none;">
+      <h2>🔍 Buscar Libros</h2>
+      <input type="text" id="busqueda" placeholder="Buscar por título o autor" onkeyup="buscarLibro()">
+      <table id="tablaBusqueda">
+        <thead>
+          <tr>
+            <th>Título</th><th>Autor</th><th>Editorial</th><th>Año</th><th>Temática</th><th>Cantidad</th><th>Estado</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Préstamos (solo admin) -->
+    <div id="prestamos" class="seccion" style="display:none;">
+      <h2>📑 Solicitudes de Préstamo</h2>
+      <table id="tablaPrestamos">
+        <thead>
+          <tr>
+            <th>Título</th><th>Usuario</th><th>Acción</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="algol.js"></script>
+</body>
+</html>
